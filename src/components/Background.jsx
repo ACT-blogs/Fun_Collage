@@ -1,64 +1,89 @@
-import React, { memo } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 
 /**
  * Background Component
- * Renders floating "puzzle tiles" in the background for a thematic effect.
+ * Renders a sophisticated "Self-Assembling Grid" animation.
+ * Tiles float in from the depths, snap into a rigid grid structure, glow, and then dissolve.
+ * Creates a "Future Construction" aesthetic consistent with the Sliding Puzzle theme.
  */
 const Background = memo(() => {
-    // Generate random "puzzle tiles"
-    const tiles = Array.from({ length: 12 }).map((_, i) => {
-        const size = 60 + Math.random() * 60; // 60px - 120px
-        return {
+    // Grid configuration
+    const cols = 8;
+    const rows = 6;
+    const totalSlots = cols * rows;
+
+    // Generate stable random delays for the assembly effect
+    const [tiles] = useState(() =>
+        Array.from({ length: totalSlots }).map((_, i) => ({
             id: i,
-            left: `${Math.random() * 90}%`,
-            top: `${Math.random() * 90}%`,
-            size: `${size}px`,
-            fontSize: `${size * 0.4}px`,
-            animationDuration: `${20 + Math.random() * 25}s`,
-            animationDelay: `-${Math.random() * 20}s`,
-            opacity: 0.1 + Math.random() * 0.1, // Subtle opacity
-            rotation: Math.random() * 360,
-            number: Math.floor(Math.random() * 24) + 1, // Random puzzle number
-        };
-    });
+            row: Math.floor(i / cols),
+            col: i % cols,
+            // Randomize timing
+            delay: Math.random() * 20, // 0-20s start delay
+            duration: 8 + Math.random() * 6, // 8-14s cycle
+        }))
+    );
 
     return (
-        <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-br from-transparent via-cyan-500/5 to-purple-500/5 dark:via-cyan-900/10 dark:to-purple-900/10" />
+        <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10 bg-black">
+            {/* Deep Space Gradient */}
+            <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-900 to-black opacity-90" />
 
-            {/* Floating Puzzle Tiles */}
-            {tiles.map((tile) => (
+            {/* Ambient Glows */}
+            <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-cyan-500/10 blur-[120px] rounded-full animate-pulse-slow" />
+            <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-purple-500/10 blur-[120px] rounded-full animate-pulse-slow" style={{ animationDelay: '2s' }} />
+
+            {/* Perspective Container */}
+            <div
+                className="absolute inset-0 flex items-center justify-center transform-gpu"
+                style={{
+                    perspective: '1000px',
+                    transformStyle: 'preserve-3d',
+                }}
+            >
+                {/* The Grid Plane */}
                 <div
-                    key={tile.id}
-                    className="absolute flex items-center justify-center border border-current rounded-xl"
+                    className="relative w-[120vw] h-[120vh] grid gap-4"
                     style={{
-                        left: tile.left,
-                        top: tile.top,
-                        width: tile.size,
-                        height: tile.size,
-                        opacity: tile.opacity,
-                        color: 'var(--neon-cyan)',
-                        transform: `rotate(${tile.rotation}deg)`,
-                        animation: `float-rotate ${tile.animationDuration} linear infinite`,
-                        animationDelay: tile.animationDelay,
-                        backdropFilter: 'blur(2px)',
-                        background: 'rgba(255, 255, 255, 0.03)',
-                        boxShadow: '0 4px 30px rgba(0, 0, 0, 0.1)',
+                        gridTemplateColumns: `repeat(${cols}, 1fr)`,
+                        gridTemplateRows: `repeat(${rows}, 1fr)`,
+                        transform: 'rotateX(15deg) rotateY(0deg) scale(1.1) translateZ(-50px)',
+                        opacity: 0.6,
                     }}
                 >
-                    <span
-                        style={{
-                            fontFamily: 'var(--font-heading)',
-                            fontSize: tile.fontSize,
-                            fontWeight: 'bold',
-                            opacity: 0.6
-                        }}
-                    >
-                        {tile.number}
-                    </span>
+                    {tiles.map((tile) => (
+                        <div
+                            key={tile.id}
+                            className="relative flex items-center justify-center group"
+                        >
+                            {/* The Tile - Animating In and Out */}
+                            <div
+                                className="absolute inset-0 border border-white/5 bg-white/5 backdrop-blur-[1px] rounded-lg shadow-lg"
+                                style={{
+                                    animation: `assemble-grid ${tile.duration}s ease-in-out infinite`,
+                                    animationDelay: `-${tile.delay}s`,
+                                }}
+                            >
+                                {/* Inner Detail (Tech marker) */}
+                                <div className="absolute top-1 left-1 w-1 h-1 bg-cyan-400/30 rounded-full" />
+                                <div className="absolute bottom-1 right-1 w-1 h-1 bg-purple-400/30 rounded-full" />
+
+                                {/* "Set" Flash Effect */}
+                                <div
+                                    className="absolute inset-0 bg-cyan-400/20 opacity-0"
+                                    style={{
+                                        animation: `flash-set ${tile.duration}s ease-in-out infinite`,
+                                        animationDelay: `-${tile.delay}s`,
+                                    }}
+                                />
+                            </div>
+
+                            {/* Static Grid Marker (faint) */}
+                            <div className="absolute inset-2 border border-dashed border-white/5 rounded-md opacity-20" />
+                        </div>
+                    ))}
                 </div>
-            ))}
+            </div>
         </div>
     );
 });
