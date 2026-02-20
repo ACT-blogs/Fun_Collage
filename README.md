@@ -1,16 +1,60 @@
-# React + Vite
+# 🧩 Fun Collage: FuturiX 2K26
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An elegant, futuristic sliding puzzle game built for the **Fun Collage** event at **FuturiX 2K26**.
 
-Currently, two official plugins are available:
+Play it live: [https://act-blogs.github.io/Fun_Collage/](https://act-blogs.github.io/Fun_Collage/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
 
-## React Compiler
+- **5x5 Grid Challenge:** A perfect balance of difficulty and fun.
+- **Dual Themes:**
+  - 🌞 **Light Mode:** Clean, airy, and elegant.
+  - 🌙 **Dark Mode:** Deep, neon-lit, and futuristic (default).
+- **Immersive Animations:**
+  - Self-assembling 3D background grid.
+  - Smooth tile sliding and glassmorphism effects.
+  - Interactive win celebrations.
+- **Responsive Design:** Works flawlessly on desktop and mobile.
+- **Leaderboard:** Tracks your best moves and times locally.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+- **React 19**
+- **Vite**
+- **Tailwind CSS v4**
+- **GitHub Pages** for deployment
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Getting Started
+
+1.  **Install Dependencies:**
+    ```bash
+    npm install
+    ```
+
+2.  **Run Development Server:**
+    ```bash
+    npm run dev
+    ```
+
+3.  **Build for Production:**
+    ```bash
+    npm run build
+    ```
+
+## 📦 Deployment
+
+This project is configured for **GitHub Pages**.
+
+To deploy a new version:
+
+```bash
+npm run deploy
+```
+
+This command will:
+1.  Run `npm run build` to create a production build in `dist/`.
+2.  Push the `dist/` folder to the `gh-pages` branch on GitHub.
+
+## 👨‍💻 Developed By
+
+**Antigravity** for ACT Blogs.
